@@ -1,0 +1,43 @@
+import Link from "next/link";
+import { pic } from "@/lib/asset";
+import BlurText from "./ui/blur-text";
+import { ContainerScroll } from "./ui/container-scroll";
+import { HoverButton } from "./ui/hover-button";
+import Magnet from "./ui/magnet";
+
+/** What each thing in the picture is. `x` and `w` are its middle and the room for its label, in % of the picture's width. */
+const LABELS = [
+  { id: "web", name: "Website", does: "Your customers find you and send a message.", x: 14, w: 24, px: 2 },
+  { id: "flow", name: "Automation", does: "Reads it, drafts the reply and the paperwork.", x: 41.2, w: 20, px: 40 },
+  { id: "crm", name: "CRM", does: "The enquiry is already there, sorted and ready.", x: 70, w: 24, px: 59 },
+  { id: "brand", name: "Branding", does: "All of it looks like you.", x: 93, w: 12, px: 0 },
+] as const;
+
+export function Hero() {
+  return (
+    <section className="wrap hero">
+      <div className="hero-top">
+        <h1 className="d1"><BlurText text="Slow replies cost you customers, so we build systems that reply for you" trigger="load" direction="bottom" delay={50} distance={26} blur={8} stepDuration={0.3} /></h1>
+        <div className="hero-do">
+          <Magnet padding={60} magnetStrength={7}><HoverButton href="/contact" tone="gold" className="min-h-[4.5rem] px-10 text-[1.375rem] max-sm:w-full max-sm:justify-center">Get a proposal</HoverButton></Magnet>
+          <p>Tell us where enquiries get stuck. You’ll get a written plan and a price before you pay&nbsp;anything.</p>
+        </div>
+      </div>
+      <ContainerScroll className="hero-pic">
+        <div className="hero-in">
+          <picture>
+            <source media="(max-width: 699px)" srcSet={pic("hero-p")} />
+            <img src={pic("hero")} srcSet={`${pic("hero", 800)} 800w, ${pic("hero")} 2200w`} sizes="100vw" width={2200} height={960} fetchPriority="high" className="block h-auto w-full" alt="A model of one enquiry's journey: it leaves a shop's website, passes through a machine that turns messages into paperwork, and lands on a CRM board. The shop's branded box, poster and card stand at the end." />
+          </picture>
+          <ul className="labels" aria-label="What's in the picture">
+            {LABELS.map((l) => (
+              <li key={l.id} data-id={l.id} style={{ "--x": `${l.x}%`, "--w": `${l.w}%`, "--px": `${l.px}%` } as React.CSSProperties}>
+                <Link href={`/services#${l.id}`}><b>{l.name}</b><span>{l.does}</span></Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </ContainerScroll>
+    </section>
+  );
+}
