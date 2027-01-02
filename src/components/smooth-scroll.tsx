@@ -42,7 +42,10 @@ export function SmoothScroll() {
     const tick = (t: number) => lenis.raf(t * 1000);
     const hold = (e: Event) => ((e as CustomEvent<boolean>).detail ? lenis.stop() : lenis.start());
     lenis.on("scroll", ScrollTrigger.update);
-    const go = (e: Event) => lenis.scrollTo((e as CustomEvent<number>).detail, { duration: 1.8 });
+    const go = (e: Event) => {
+      const y = (e as CustomEvent<number>).detail;
+      lenis.scrollTo(y, { duration: Math.min(1.8, 0.6 + Math.abs(y - scrollY) / 900) });
+    };
     window.addEventListener("hold-scroll", hold);
     window.addEventListener("go-to", go);
     gsap.ticker.add(tick);

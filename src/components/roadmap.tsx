@@ -62,7 +62,9 @@ export function Roadmap() {
       stops.forEach((s, i) => { s.dataset.on = String(d >= upto[i + 1] - gap); });
     };
 
+    let wide = 0, view = 0;
     const lay = () => {
+      if (wide !== innerWidth || !ScrollTrigger.isTouch) { wide = innerWidth; view = innerHeight; } // not the height: phone bars come and go
       const W = map.clientWidth, H = map.clientHeight, big = W >= 700;
       gap = big ? 24 : 14;
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -80,12 +82,12 @@ export function Roadmap() {
       parts.forEach((p, i) => { const d = curve(p); lit[i].setAttribute("d", d); dim[i].setAttribute("d", d); });
       len = lit.map((p) => p.getTotalLength());
       upto = len.reduce<number[]>((s, l) => [...s, s[s.length - 1] + l], [0]);
-      ys = [uy - innerHeight * 0.04, ...at.map((p) => p[1] - innerHeight * 0.06)]; // the road ends at the last stop
+      ys = [uy - view * 0.04, ...at.map((p) => p[1] - view * 0.06)]; // the road ends at the last stop
       shown = len.map(() => -1);
       draw(moving ? where() : upto[upto.length - 1]);
     };
     const where = () => {
-      const y = innerHeight * 0.62 - map.getBoundingClientRect().top;
+      const y = view * 0.62 - map.getBoundingClientRect().top;
       let k = 0;
       while (k < ys.length - 2 && y > ys[k + 1]) k++;
       return upto[k] + gsap.utils.clamp(0, 1, (y - ys[k]) / (ys[k + 1] - ys[k])) * len[k];
