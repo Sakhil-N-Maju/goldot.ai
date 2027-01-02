@@ -71,17 +71,16 @@ export function Roadmap() {
       ball.querySelector("g")!.setAttribute("transform", `scale(${big ? 1 : 0.6})`);
       const o = map.getBoundingClientRect();
       const at = pins.map((p): P => { const r = p.getBoundingClientRect(); return [r.left + r.width / 2 - o.left, r.top + r.height / 2 - o.top]; });
-      const edge = stops.map((s) => s.offsetTop + s.offsetHeight), r = big ? Math.min(74, (edge[1] - edge[0]) * 0.12) : 30, [a] = at, z = at[at.length - 1];
+      const edge = stops.map((s) => s.offsetTop + s.offsetHeight), r = big ? Math.min(74, (edge[1] - edge[0]) * 0.12) : 30, [a] = at;
       const u = tail(title), ux = u.x - o.left, uy = u.y - o.top + (big ? 17 : 11), run = ux - a[0];
       const parts: P[][] = [
         [[ux, uy], [ux, uy * 0.66], [ux - run * 0.05, uy * 0.3], [ux - run * 0.16, 16], [ux - run * 0.36, 30], [ux - run * 0.62, 8], [a[0] + W * 0.1, 14], [a[0] + W * 0.02, a[1] * 0.22], [a[0], a[1] * 0.55], a],
         ...at.slice(1).map((b, i) => leg(at[i], b, edge[i], W, r)),
-        [z, [z[0], z[1] + (H - z[1]) * 0.5], [z[0] - W * 0.02, H + 10]],
       ];
       parts.forEach((p, i) => { const d = curve(p); lit[i].setAttribute("d", d); dim[i].setAttribute("d", d); });
       len = lit.map((p) => p.getTotalLength());
       upto = len.reduce<number[]>((s, l) => [...s, s[s.length - 1] + l], [0]);
-      ys = [uy - innerHeight * 0.04, ...at.map((p) => p[1] - innerHeight * 0.06), H];
+      ys = [uy - innerHeight * 0.04, ...at.map((p) => p[1] - innerHeight * 0.06)]; // the road ends at the last stop
       shown = len.map(() => -1);
       draw(moving ? where() : upto[upto.length - 1]);
     };
@@ -123,8 +122,8 @@ export function Roadmap() {
           <defs>
             <radialGradient id="ball" cx="0.34" cy="0.28" r="0.8"><stop offset="0" stopColor="#fff3b8" /><stop offset="0.28" stopColor="#ffd24a" /><stop offset="0.62" stopColor="#febd14" /><stop offset="1" stopColor="#b87900" /></radialGradient>
           </defs>
-          {[0, 1, 2, 3, 4].map((i) => <path key={`d${i}`} data-dim className="dots dim" />)}
-          {[0, 1, 2, 3, 4].map((i) => <path key={i} data-lit className="dots" />)}
+          {STEPS.map((_, i) => <path key={`d${i}`} data-dim className="dots dim" />)}
+          {STEPS.map((_, i) => <path key={i} data-lit className="dots" />)}
           <g data-ball><g><circle r="21" fill="url(#ball)" /></g></g>
         </svg>
         <ol>

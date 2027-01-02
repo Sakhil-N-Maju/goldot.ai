@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { pic } from "@/lib/asset";
+import { HeroParts } from "./hero-parts";
 import BlurText from "./ui/blur-text";
 import { ContainerScroll } from "./ui/container-scroll";
 import { HoverButton } from "./ui/hover-button";
@@ -25,10 +26,13 @@ export function Hero() {
       </div>
       <ContainerScroll className="hero-pic">
         <div className="hero-in">
+          <div className="scene-box">
           <picture>
             <source media="(max-width: 699px)" srcSet={pic("hero-p")} />
             <img src={pic("hero")} srcSet={`${pic("hero", 800)} 800w, ${pic("hero")} 2200w`} sizes="100vw" width={2200} height={960} fetchPriority="high" className="block h-auto w-full" alt="A model of one enquiry's journey: it leaves a shop's website, passes through a machine that turns messages into paperwork, and lands on a CRM board. The shop's branded box, poster and card stand at the end." />
           </picture>
+          <HeroParts />
+          </div>
           <ul className="labels" aria-label="What's in the picture">
             {LABELS.map((l) => (
               <li key={l.id} data-id={l.id} style={{ "--x": `${l.x}%`, "--w": `${l.w}%`, "--px": `${l.px}%` } as React.CSSProperties}>

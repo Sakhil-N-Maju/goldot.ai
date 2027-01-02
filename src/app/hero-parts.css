@@ -1,0 +1,78 @@
+/* Made by render/parts_css.py from the Blender scene. Where each moving piece of the hero picture stands, and how it moves. */
+.hero-parts,.lane{position:absolute;inset:0;pointer-events:none}
+.hero-parts img{position:absolute;display:block;height:auto;max-width:none}
+.lamp{position:absolute;border-radius:50%;opacity:0}
+.lamp-0{background:var(--off)}
+.lamp-1,.lamp-2{background:var(--lit)}
+.p-btn{left:19.455%;top:53.021%;width:4.136%;aspect-ratio:91/27;transform-origin:50.0% 50.0%}
+.p-machine{left:35.727%;top:40.208%;width:10.727%;aspect-ratio:236/349;transform-origin:50.0% 100.0%}
+.p-new{left:58.045%;top:36.146%;width:7.455%;aspect-ratio:164/68;transform-origin:50.0% 50.0%}
+.p-quote{left:66.091%;top:42.604%;width:7.636%;aspect-ratio:168/69;transform-origin:50.0% 50.0%}
+.p-lid{left:87.682%;top:50.104%;width:7.409%;aspect-ratio:163/53;transform-origin:50.0% 100.0%}
+.p-card{left:93.682%;top:61.354%;width:3.773%;aspect-ratio:83/54;transform-origin:50.0% 100.0%}
+.p-say1{left:24.636%;top:51.562%;width:5.273%;aspect-ratio:116/93;transform-origin:50.8% 92.9%}
+.p-say1{translate:118.74% 0.00%;scale:1.000}
+.p-say2{left:24.636%;top:51.562%;width:5.273%;aspect-ratio:116/93;transform-origin:50.8% 92.9%}
+.p-say2{translate:0.00% 0.00%;scale:1.000}
+.p-doc1{left:53.364%;top:50.208%;width:3.864%;aspect-ratio:85/106;transform-origin:49.7% 93.8%}
+.p-doc1{translate:-0.00% 0.00%;scale:1.000}
+.p-doc2{left:53.364%;top:50.208%;width:3.864%;aspect-ratio:85/106;transform-origin:49.7% 93.8%}
+.p-doc2{translate:-155.73% 0.00%;scale:1.000}
+.lane-in{clip-path:inset(0 63.893% 0 0)}
+.lane-out{clip-path:inset(0 0 0 46.052%)}
+.lamp-0{left:39.518%;top:62.021%;width:0.509%;height:1.167%}
+.lamp-1{left:40.700%;top:61.917%;width:0.509%;height:1.271%}
+.lamp-2{left:41.882%;top:61.917%;width:0.509%;height:1.271%}
+.p-say1,.p-say2{animation-name:say-d}
+.p-doc1{animation-name:doc1-d}
+.p-doc2{animation-name:doc2-d}
+.hero-parts{--lit:#fdb218;--off:#f6e6c8}
+@media (max-width:699px){
+.p-btn{left:7.300%;top:55.588%;width:7.000%;aspect-ratio:70/30;transform-origin:50.0% 50.0%}
+.p-machine{left:38.900%;top:38.088%;width:20.000%;aspect-ratio:200/261;transform-origin:50.0% 100.0%}
+.p-new{left:60.100%;top:31.618%;width:9.700%;aspect-ratio:97/51;transform-origin:50.0% 50.0%}
+.p-quote{left:69.700%;top:36.324%;width:9.200%;aspect-ratio:92/51;transform-origin:50.0% 50.0%}
+.p-lid{left:92.900%;top:40.147%;width:7.100%;aspect-ratio:71/39;transform-origin:50.0% 100.0%}
+.hero-parts .p-card{display:none}
+.p-say1{left:24.700%;top:53.088%;width:8.700%;aspect-ratio:87/81;transform-origin:51.8% 87.3%}
+.p-say1{translate:105.80% -16.26%;scale:0.961}
+.p-say2{left:24.700%;top:53.088%;width:8.700%;aspect-ratio:87/81;transform-origin:51.8% 87.3%}
+.p-say2{translate:-0.03% 0.00%;scale:1.000}
+.p-doc1{left:62.800%;top:45.882%;width:5.300%;aspect-ratio:53/77;transform-origin:49.2% 88.2%}
+.p-doc1{translate:-0.03% 0.00%;scale:1.000}
+.p-doc2{left:62.800%;top:45.882%;width:5.300%;aspect-ratio:53/77;transform-origin:49.2% 88.2%}
+.p-doc2{translate:-128.58% 12.66%;scale:1.034}
+.lane-in{clip-path:inset(0 57.499% 0 0)}
+.lane-out{clip-path:inset(0 0 0 58.083%)}
+.lamp-0{left:50.240%;top:61.529%;width:0.820%;height:1.206%}
+.lamp-1{left:51.740%;top:61.235%;width:0.920%;height:1.206%}
+.lamp-2{left:53.240%;top:60.794%;width:0.820%;height:1.353%}
+.p-say1,.p-say2{animation-name:say-p}
+.p-doc1{animation-name:doc1-p}
+.p-doc2{animation-name:doc2-p}
+.hero-parts{--lit:#f8b015;--off:#f7e4c1}
+}
+@keyframes say-d{0%{translate:-35.47% 0.00%;scale:0;opacity:1;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}8.57%{translate:-35.47% 0.00%;scale:1.000;animation-timing-function:linear}90.07%{translate:226.68% 0.00%;scale:1.000;opacity:1;animation-timing-function:linear}90.21%,100%{translate:226.68% 0.00%;scale:1.000;opacity:0}}
+@keyframes doc1-d{0.00%{translate:-298.82% 0.00%;scale:1.000;rotate:0deg;opacity:1;animation-timing-function:linear}79.10%{translate:48.40% 0.00%;scale:1.000;rotate:0deg;opacity:1;animation-timing-function:cubic-bezier(.3,0,.5,1)}86.24%{opacity:1}89.81%{translate:167.92% -153.24%;scale:0.500;rotate:6deg;opacity:0}100%{translate:167.92% -153.24%;scale:0.500;opacity:0}}
+@keyframes doc2-d{0.00%{translate:-298.82% 0.00%;scale:1.000;rotate:0deg;opacity:1;animation-timing-function:linear}79.10%{translate:48.40% 0.00%;scale:1.000;rotate:0deg;opacity:1;animation-timing-function:cubic-bezier(.3,0,.5,1)}86.24%{opacity:1}89.81%{translate:378.51% -93.80%;scale:0.500;rotate:6deg;opacity:0}100%{translate:378.51% -93.80%;scale:0.500;opacity:0}}
+@keyframes say-p{0%{translate:-33.32% 5.12%;scale:0;opacity:1;animation-timing-function:cubic-bezier(.34,1.56,.64,1)}8.57%{translate:-33.32% 5.12%;scale:1.012;animation-timing-function:linear}22.15%{translate:7.60% -1.17%;scale:0.997;opacity:1;animation-timing-function:linear}35.74%{translate:47.28% -7.27%;scale:0.982;opacity:1;animation-timing-function:linear}49.32%{translate:85.83% -13.19%;scale:0.968;opacity:1;animation-timing-function:linear}62.90%{translate:123.29% -18.94%;scale:0.954;opacity:1;animation-timing-function:linear}76.48%{translate:159.67% -24.53%;scale:0.941;opacity:1;animation-timing-function:linear}90.07%{translate:195.11% -29.98%;scale:0.928;opacity:1;animation-timing-function:linear}90.21%,100%{translate:195.11% -29.98%;scale:0.928;opacity:0}}
+@keyframes doc1-p{0.00%{translate:-254.71% 25.08%;scale:1.068;rotate:0deg;opacity:1;animation-timing-function:linear}13.18%{translate:-202.74% 19.96%;scale:1.054;rotate:0deg;opacity:1;animation-timing-function:linear}26.37%{translate:-152.08% 14.98%;scale:1.041;rotate:0deg;opacity:1;animation-timing-function:linear}39.55%{translate:-102.70% 10.11%;scale:1.027;rotate:0deg;opacity:1;animation-timing-function:linear}52.73%{translate:-54.55% 5.37%;scale:1.015;rotate:0deg;opacity:1;animation-timing-function:linear}65.92%{translate:-7.57% 0.75%;scale:1.002;rotate:0deg;opacity:1;animation-timing-function:linear}79.10%{translate:38.22% -3.76%;scale:0.990;rotate:0deg;opacity:1;animation-timing-function:cubic-bezier(.3,0,.5,1)}86.24%{opacity:1}89.81%{translate:-8.66% -142.77%;scale:0.495;rotate:6deg;opacity:0}100%{translate:-8.66% -142.77%;scale:0.495;opacity:0}}
+@keyframes doc2-p{0.00%{translate:-254.71% 25.08%;scale:1.068;rotate:0deg;opacity:1;animation-timing-function:linear}13.18%{translate:-202.74% 19.96%;scale:1.054;rotate:0deg;opacity:1;animation-timing-function:linear}26.37%{translate:-152.08% 14.98%;scale:1.041;rotate:0deg;opacity:1;animation-timing-function:linear}39.55%{translate:-102.70% 10.11%;scale:1.027;rotate:0deg;opacity:1;animation-timing-function:linear}52.73%{translate:-54.55% 5.37%;scale:1.015;rotate:0deg;opacity:1;animation-timing-function:linear}65.92%{translate:-7.57% 0.75%;scale:1.002;rotate:0deg;opacity:1;animation-timing-function:linear}79.10%{translate:38.22% -3.76%;scale:0.990;rotate:0deg;opacity:1;animation-timing-function:cubic-bezier(.3,0,.5,1)}86.24%{opacity:1}89.81%{translate:167.76% -101.22%;scale:0.495;rotate:6deg;opacity:0}100%{translate:167.76% -101.22%;scale:0.495;opacity:0}}
+@keyframes press{0%,16%,100%{scale:1}6%{scale:1.1}}
+@keyframes gulp{0%,24%,100%{scale:1}6%{scale:1.012 .985}13%{scale:.998 1.016}}
+@keyframes land{0%,20%,100%{scale:1;translate:0 0}5%{scale:1.1;translate:0 -6%}11%{scale:.985}}
+@keyframes hop{0%,15%,100%{translate:0 0;rotate:0deg}4%{translate:0 -34%;rotate:-3deg}8%{translate:0 0;rotate:0deg}11%{translate:0 -9%;rotate:1deg}}
+@keyframes sway{0%,22%,100%{rotate:0deg}5%{rotate:-6deg}11%{rotate:4deg}16%{rotate:-2deg}}
+@keyframes lamp-off{0%,30%{opacity:0}34%,96%{opacity:1}100%{opacity:0}}
+@keyframes lamp-on{0%,30%{opacity:1}34%,96%{opacity:0}100%{opacity:1}}
+.hero-parts img,.hero-parts .lamp{animation-iteration-count:infinite;animation-timing-function:linear;animation-play-state:paused}
+.hero-parts[data-on="true"] img,.hero-parts[data-on="true"] .lamp{animation-play-state:running}
+.p-say1{animation-duration:7.0s;animation-delay:-4.30s}.p-say2{animation-duration:7.0s;animation-delay:-0.80s}
+.p-doc1{animation-duration:7.0s;animation-delay:-4.70s}.p-doc2{animation-duration:7.0s;animation-delay:-1.20s}
+.p-btn{animation-name:press;animation-duration:3.5s;animation-delay:-4.65s}
+.p-machine{animation-name:gulp;animation-duration:3.5s;animation-delay:-6.24s}
+.p-new{animation-name:land;animation-duration:7.0s;animation-delay:-5.54s}.p-quote{animation-name:land;animation-duration:7.0s;animation-delay:-2.04s}
+.p-lid{animation-name:hop;animation-duration:7.0s;animation-delay:-4.34s}.p-card{animation-name:sway;animation-duration:7.0s;animation-delay:-4.04s}
+.hero-parts .p-lid,.hero-parts .p-card,.hero-parts .p-btn,.hero-parts .p-machine,.hero-parts .p-new,.hero-parts .p-quote{animation-timing-function:ease-in-out}
+.lamp{animation-duration:2.1s}.lamp-0{animation-name:lamp-off}.lamp-1{animation-name:lamp-on;animation-delay:-1.4s}.lamp-2{animation-name:lamp-on;animation-delay:-.7s}
+@media (prefers-reduced-motion:reduce){.hero-parts img,.hero-parts .lamp{animation:none}}

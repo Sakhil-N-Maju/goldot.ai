@@ -24,6 +24,7 @@ Home `/`, Services `/services`, Work `/work`, Team `/team`, Contact `/contact`. 
 | The sideways services track and the zoom | `src/components/services.tsx`, with the live examples in `src/components/demos` |
 | The gold road | `src/components/roadmap.tsx`. It draws itself to fit the screen. The little scenes at each stop are in `src/components/scenes.tsx` |
 | The second section (picture, line, text, numbers) | `ABOUT` and `STORY` in `src/lib/site.ts`. For your own photo, save it as `public/img/NAME-1600.webp` and `public/img/NAME-800.webp` and set `img: "NAME"`. Only use numbers that are true |
+| The moving pieces in the hero picture | `src/components/hero-parts.tsx` and `src/app/hero-parts.css`. The pieces are rendered by `render/parts.py`, and `render/parts_css.py` writes the stylesheet |
 | The hero sentence and button | `src/components/hero.tsx` |
 | The footer balls | `src/lib/pit.ts` |
 
