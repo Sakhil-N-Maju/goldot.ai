@@ -20,8 +20,8 @@ export function Hero() {
       <div className="hero-top">
         <h1 className="d1"><BlurText text="Slow replies cost you customers, so we build systems that reply for you" trigger="load" direction="bottom" delay={50} distance={26} blur={8} stepDuration={0.3} /></h1>
         <div className="hero-do">
-          <Magnet padding={60} magnetStrength={7}><HoverButton href="/contact" tone="gold" className="min-h-[4.5rem] px-10 text-[1.375rem] max-sm:w-full max-sm:justify-center">Get a proposal</HoverButton></Magnet>
           <p>Tell us where enquiries get stuck. You’ll get a written plan and a price before you pay&nbsp;anything.</p>
+          <Magnet padding={60} magnetStrength={7}><HoverButton href="/contact" tone="gold" className="min-h-[4.5rem] px-10 text-[1.375rem] max-sm:w-full max-sm:justify-center">Get a proposal</HoverButton></Magnet>
         </div>
       </div>
       <ContainerScroll className="hero-pic">

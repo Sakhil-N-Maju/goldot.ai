@@ -104,12 +104,13 @@ main .lead { margin-inline: auto; max-width: 46ch; text-wrap: balance; }
 
 /* ── Hero ─────────────────────────────────────── */
 .hero { padding-top: calc(var(--bar) + clamp(3rem, 10svh, 7.5rem)); }
-.hero-top { display: grid; gap: clamp(2.5rem, 7svh, 4.75rem); justify-items: center; padding-bottom: clamp(3.75rem, 10.5svh, 7.5rem); }
+.hero-top { display: grid; gap: clamp(1.75rem, 4.6svh, 3rem); justify-items: center; padding-bottom: clamp(3.75rem, 10.5svh, 7.5rem); }
 .hero .d1 { max-width: 12.7em; font-size: clamp(2.625rem, 6.3vw, 8rem); }
+@media (max-width: 345px) { .hero { padding-top: calc(var(--bar) + 2rem); } .hero .d1 { font-size: 2.25rem; } }
 .hero .d1 > span { justify-content: center; translate: 0.1em; }
 .hero .d1 > span::after { content: ""; width: 0.2em; } /* every other line ends in a space too */
-.hero-do { display: grid; justify-items: center; gap: clamp(1.75rem, 4.2svh, 2.75rem); }
-.hero-do p { max-width: 42ch; text-wrap: balance; font-size: clamp(1.0625rem, 1.3vw, 1.375rem); line-height: 1.38; letter-spacing: -0.016em; }
+.hero-do { display: grid; justify-items: center; gap: clamp(2.5rem, 6.4svh, 4.25rem); }
+.hero-do p { max-width: 42ch; text-wrap: balance; font-size: clamp(1.125rem, 1.45vw, 1.5rem); line-height: 1.38; letter-spacing: -0.016em; }
 
 .hero-in, .scene-box { position: relative; }
 .labels a { color: #000; }
