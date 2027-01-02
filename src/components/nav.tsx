@@ -48,14 +48,14 @@ export function Nav() {
         <nav aria-label="Main" className="flex gap-8 max-md:hidden">
           {NAV.map((n) => <Link key={n.href} className="tab" href={n.href} aria-current={path === n.href ? "page" : undefined}>{n.label}</Link>)}
         </nav>
-        <Link href="/contact" className="btn btn-s max-md:!hidden">Get a proposal</Link>
+        <Link href="/contact#call" className="btn btn-s max-md:!hidden">Book a call</Link>
         <button ref={toggle} type="button" className="min-h-11 px-2 font-medium md:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}>
           {open ? "Close" : "Menu"}
         </button>
       </header>
       <div id="menu" className="menu md:hidden" data-open={open} inert={!open}>
         <nav aria-label="Menu">
-          {[{ href: "/", label: "Home" }, ...NAV, { href: "/contact", label: "Get a proposal" }].map((n) => (
+          {[{ href: "/", label: "Home" }, ...NAV, { href: "/contact#call", label: "Book a call" }].map((n) => (
             <Link key={n.href} href={n.href} aria-current={path === n.href ? "page" : undefined} onClick={() => setOpen(false)}>{n.label}</Link>
           ))}
         </nav>

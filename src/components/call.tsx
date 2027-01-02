@@ -11,7 +11,7 @@ export function Call() {
       <div>
         <p className="lead">Tell us what you want built, or what is taking up your day. One line is enough to start.</p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-4">
-          <Magnet padding={50} magnetStrength={6}><HoverButton href="/contact">Get a proposal</HoverButton></Magnet>
+          <Magnet padding={50} magnetStrength={6}><HoverButton href="/contact#call">Book a free strategy call</HoverButton></Magnet>
           <a className="link font-semibold max-sm:break-all" href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </div>
       </div>

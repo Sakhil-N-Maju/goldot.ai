@@ -118,4 +118,5 @@ export const QUESTIONS = [
   { q: "Do you only work in Kerala?", a: "No. We're based in Ernakulam and work remotely, so it doesn't matter where you are." },
 ] as const;
 
-export const NEEDS = ["A website", "A CRM", "An automation", "Branding", "Not sure yet"] as const;
+export const CALL = "A free strategy call";
+export const NEEDS = ["A website", "A CRM", "An automation", "Branding", CALL, "Not sure yet"] as const;

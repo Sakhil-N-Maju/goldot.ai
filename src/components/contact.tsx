@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { NEEDS, SITE } from "@/lib/site";
+import { useEffect, useRef, useState } from "react";
+import { CALL, NEEDS, SITE } from "@/lib/site";
 import { Rise } from "./rise";
 
 const FIELDS = ["name", "email", "message"] as const;
@@ -12,6 +12,10 @@ export function Contact() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [bad, setBad] = useState<Bad>({});
   const [mailto, setMailto] = useState("");
+  const [need, setNeed] = useState<string>(NEEDS[0]);
+  const call = need === CALL;
+  // the "book a call" buttons lead to /contact#call
+  useEffect(() => { if (location.hash.endsWith("call")) setNeed(CALL); }, []);
 
   async function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -49,19 +53,19 @@ export function Contact() {
         </address>
       </div>
       {state === "sent" ? (
-        <p role="status" className="d3">Thanks, that&rsquo;s with us. We&rsquo;ll reply to the address you gave.</p>
+        <p role="status" className="d3">Thanks, that&rsquo;s with us. We&rsquo;ll reply to the address you gave{call && " to fix a time"}.</p>
       ) : (
         <form ref={form} onSubmit={send} noValidate className="form">
           <fieldset>
             <legend>What do you need?</legend>
-            <div className="picks">{NEEDS.map((n, i) => <label key={n}><input type="radio" name="need" value={n} defaultChecked={i === 0} /><span>{n}</span></label>)}</div>
+            <div className="picks">{NEEDS.map((n) => <label key={n}><input type="radio" name="need" value={n} checked={need === n} onChange={() => setNeed(n)} /><span>{n}</span></label>)}</div>
           </fieldset>
           <div><label htmlFor="f-name">Your name</label><input {...aria("name")} type="text" autoComplete="name" maxLength={100} />{oops("name")}</div>
           <div><label htmlFor="f-email">Email</label><input {...aria("email")} type="email" autoComplete="email" maxLength={200} spellCheck={false} />{oops("email")}</div>
-          <div><label htmlFor="f-message">What&rsquo;s it for?</label><textarea {...aria("message")} rows={4} maxLength={4000} />{oops("message")}</div>
+          <div><label htmlFor="f-message">{call ? <>What should we talk about, and when suits&nbsp;you?</> : <>What&rsquo;s it for?</>}</label><textarea {...aria("message")} rows={4} maxLength={4000} />{oops("message")}</div>
           <div className="sr" aria-hidden="true"><label>Company site<input name="company_site" tabIndex={-1} autoComplete="off" /></label></div>
           <div className="grid justify-items-center gap-4">
-            <button className="btn btn-gold" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send enquiry"}</button>
+            <button className="btn btn-gold" disabled={state === "sending"}>{state === "sending" ? "Sending…" : call ? "Request a call" : "Send enquiry"}</button>
             <p role="status" className="min-w-0">{state === "failed" && <>That didn&rsquo;t send. <a className="link" href={mailto}>Open it in your email app</a> and it will reach us.</>}</p>
           </div>
         </form>

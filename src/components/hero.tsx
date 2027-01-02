@@ -18,10 +18,12 @@ export function Hero() {
   return (
     <section className="wrap hero">
       <div className="hero-top">
-        <h1 className="d1"><BlurText text="Slow replies cost you customers, so we build systems that reply for you" trigger="load" direction="bottom" delay={50} distance={26} blur={8} stepDuration={0.3} /></h1>
+        <h1 className="d1">
+          {["Scale your events.", "Automate the chaos."].map((t) => <BlurText key={t} text={t} trigger="load" direction="bottom" delay={60} distance={26} blur={8} stepDuration={0.3} />)}
+        </h1>
         <div className="hero-do">
-          <p>Tell us where enquiries get stuck. You’ll get a written plan and a price before you pay&nbsp;anything.</p>
-          <Magnet padding={60} magnetStrength={7}><HoverButton href="/contact" tone="gold" className="min-h-[4.5rem] px-10 text-[1.375rem] max-sm:w-full max-sm:justify-center">Get a proposal</HoverButton></Magnet>
+          <p>Websites and custom AI automations built for event management companies, so you book more clients, cut manual admin and never miss a lead while you’re on&#8209;site.</p>
+          <Magnet padding={60} magnetStrength={7}><HoverButton href="/contact#call" tone="gold" className="min-h-[4.5rem] px-9 text-[1.3125rem] max-sm:w-full max-sm:justify-center max-sm:px-5 max-sm:text-[1.1875rem]">Book a free strategy call</HoverButton></Magnet>
         </div>
       </div>
       <ContainerScroll className="hero-pic">
